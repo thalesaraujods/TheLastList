@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct TheLastListApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ShoppingListView()
         }
+        .modelContainer(for: ShoppingItem.self)
     }
 }

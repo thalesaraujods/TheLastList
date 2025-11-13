@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Represents a shopping list containing multiple items
-struct List: Identifiable {
+struct ShoppingList: Identifiable {
     /// Unique identifier for the list
     var id = UUID()
     
@@ -12,5 +12,5 @@ struct List: Identifiable {
     var image: Image?
     
     /// Array of items in the shopping list
-    var itemList: [Item]
+    var itemList: [ShoppingList]
 }

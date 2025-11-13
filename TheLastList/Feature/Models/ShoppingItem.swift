@@ -1,9 +1,10 @@
 import SwiftUI
+import SwiftData
 
 /// Represents a single item within a shopping list
-struct Item: Identifiable {
+@Model final class ShoppingItem {
     /// Unique identifier for the item
-    var id = UUID()
+    var id: UUID
     
     /// Name of the item
     var name: String
@@ -16,10 +17,19 @@ struct Item: Identifiable {
     
     /// Category classification of the item
     var category: ItemCategory
+    
+    /// Initializer for creating an Item
+    init(id: UUID = UUID(), name: String, quantity: Int, unit: ItemUnit, category: ItemCategory) {
+        self.id = id
+        self.name = name
+        self.quantity = quantity
+        self.unit = unit
+        self.category = category
+    }
 }
 
 /// Unit of measurement for shopping list items
-enum ItemUnit: String, CaseIterable {
+enum ItemUnit: String, CaseIterable, Codable {
     case unit = "unit"
     case pack = "pack"
     case box = "box"
@@ -30,7 +40,7 @@ enum ItemUnit: String, CaseIterable {
 }
 
 /// Category classification for shopping list items
-enum ItemCategory: String, CaseIterable {
+enum ItemCategory: String, CaseIterable, Codable {
     case produce = "produce"
     case bakery = "bakery"
     case butcher = "butcher"
